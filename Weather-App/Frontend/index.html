@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Modern Weather</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter City (e.g. Haldia)" value="Haldia">
+            <input type="number" id="daysInput" value="1" min="1" max="3" placeholder="Days">
+            <button onclick="getWeather()">Explore</button>
+        </div>
+
+        <div id="weather-content">
+            <div class="hero">
+                <div class="hero-left">
+                    <h1 id="city-name">--</h1>
+                    <p id="date-now">--</p>
+                    <div class="main-temp-wrapper">
+                        <span id="current-temp">--</span><span class="deg">°C</span>
+                    </div>
+                </div>
+
+                <div class="hero-right-corner">
+                    <div id="main-icon"></div>
+                    <div class="meta-info">
+                        <p id="condition-text">--</p>
+                        <p id="current-time">--</p>
+                        <div class="high-low-box">
+                            <span class="high">H: <span id="hero-high">--</span>°C</span>
+                            <span class="low">L: <span id="hero-low">--</span>°C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="graph-section">
+                <p class="section-title">Temperature Trend (Avg °C)</p>
+                <div class="svg-wrapper">
+                    <svg id="temp-svg" viewBox="0 0 700 120" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:rgba(255,255,255,0.5);stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path id="graph-area" fill="url(#grad)" d=""></path>
+                        <path id="graph-stroke" fill="none" stroke="white" stroke-width="3" d=""></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="forecast-row" id="forecast-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
